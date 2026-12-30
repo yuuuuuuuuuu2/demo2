@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>謹賀新年幻獣みくじ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 最初の画面 -->
+    <div id="startScreen" class="screen">
+        <div class="main-content">
+            <img src="images/title.png" alt="謹賀新年幻獣みくじ">
+
+            <p class="description">
+                今日の運勢を占ってみよう！
+            </p>
+
+            <div id="box-area" class="box-area">
+                <img id="box" src="images/box.png" alt="おみくじ箱">
+            </div>
+
+            <p class="tap-message">
+                タッチしておみくじを引いてね！
+            </p>
+        </div>
+    </div>
+    
+    <!-- 結果画面 -->
+    <div id="resultScreen" class="screen hidden">
+        <div class="main-content">
+            
+            <div id="result-area" class="result-area">
+                <img id="resultImage" src="" alt="抽選結果">
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- 画像拡大表示 -->
+    <div id="lightbox" class="lightbox hidden">
+        <img id="lightboxImage" src="" alt="拡大画像">
+        <p>タップして閉じる</p>
+    </div>
+
+    <!-- フラッシュ演出 -->
+    <div id="flashOverlay" class="flash-overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

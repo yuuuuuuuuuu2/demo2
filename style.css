@@ -1,0 +1,308 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #1f0a0e;
+    font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+    color: #f8e5b5;
+}
+
+/* 画面共通 */
+.screen {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 30px 18px;
+
+    /* 背景画像 */
+    background-color: #1f0a0e;
+    background-image: url("images/haikei1.jpg");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* コンテンツ */
+.main-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 500px;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    padding: 35px 10px;
+}
+
+/* タイトル */
+h1 {
+    font-size: clamp(28px, 7vw, 40px);
+    font-weight: bold;
+    color: #f8d77b;
+    text-shadow:
+        0 0 5px #8b2424,
+        2px 2px 0 #5a1015;
+    letter-spacing: 2px;
+}
+
+/* タイトル画像 */
+.main-content > img {
+    width: 75%;
+    max-width: 300px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* 説明文 */
+.description {
+    margin-top: 12px;
+    font-size: 15px;
+    color: #fff0c9;
+    text-shadow: 1px 1px 3px #3a0808;
+}
+
+/* おみくじ箱 */
+.box-area {
+    position: relative;
+    width: 270px;
+    max-width: 75vw;
+    min-height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 浮遊感用のうっすらした影 */
+.box-area::after {
+    content: "";
+    position: absolute;
+    bottom: 18px;
+    width: 140px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.42);
+    filter: blur(8px);
+    animation: shadowFloat 2.8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes shadowFloat {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.45;
+    }
+    50% {
+        transform: scale(0.76);
+        opacity: 0.22;
+    }
+}
+
+.box-area img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.74;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+    will-change: transform, opacity;
+}
+
+/* ガチャ待機モーション */
+.box-area img.idle {
+    animation: gachaFloat 2.8s ease-in-out infinite;
+}
+
+@keyframes gachaFloat {
+    0%, 100% {
+        transform: translateY(0px) rotate(-1.5deg) scale(1);
+        opacity: 0.7;
+    }
+    50% {
+        transform: translateY(-14px) rotate(1.8deg) scale(1.02);
+        opacity: 0.82;
+    }
+}
+
+/* 箱の揺れ（抽選中） */
+.box-area img.shake {
+    opacity: 0.92;
+    animation: boxShake 0.14s infinite;
+    filter: drop-shadow(0 0 22px rgba(255, 220, 120, 0.85));
+}
+
+@keyframes boxShake {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1.04);
+    }
+    25% {
+        transform: translate(-8px, -3px) rotate(-6deg) scale(1.06);
+    }
+    50% {
+        transform: translate(8px, 2px) rotate(6deg) scale(1.06);
+    }
+    75% {
+        transform: translate(-7px, 3px) rotate(-4deg) scale(1.05);
+    }
+    100% {
+        transform: translate(0, 0) rotate(0deg) scale(1.04);
+    }
+}
+
+/* タップ案内 */
+.tap-message {
+    font-size: 17px;
+    font-weight: bold;
+    color: #ffe7a5;
+    text-shadow: 1px 2px 4px #4a0808;
+    animation: messagePulse 1.5s infinite;
+}
+
+@keyframes messagePulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* 結果表示 */
+.result-area {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    min-height: 250px;
+}
+
+#resultImage {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+    cursor: pointer;
+
+    /* スマホの描画不具合対策 */
+    opacity: 1;
+    filter: none;
+    transform: none;
+    animation: none;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* 再抽選ボタン */
+#retryButton {
+    padding: 15px 38px;
+    border: 2px solid #f6d77e;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #a92730, #68131c);
+    color: #fff0c5;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow:
+        0 4px 0 #450b12,
+        0 5px 12px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+}
+
+#retryButton:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #450b12;
+}
+
+/* 画像拡大 */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.94);
+    padding: 20px;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.lightbox p {
+    margin-top: 15px;
+    color: white;
+    font-size: 14px;
+}
+
+/* フラッシュ */
+.flash-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: radial-gradient(
+        circle at center,
+        rgba(255, 248, 220, 0.92) 0%,
+        rgba(250, 210, 120, 0.62) 42%,
+        rgba(120, 20, 30, 0.18) 100%
+    );
+    opacity: 0;
+    pointer-events: none;
+}
+
+.flash-overlay.active {
+    animation: flashPowa 1.4s ease-in-out forwards;
+}
+
+@keyframes flashPowa {
+    0% {
+        opacity: 0;
+    }
+    38% {
+        opacity: 0.88;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* スマホの高さが小さい場合 */
+@media (max-height: 700px) {
+    .main-content {
+        min-height: 90vh;
+        padding: 20px 10px;
+    }
+
+    .box-area {
+        min-height: 220px;
+        width: 220px;
+    }
+
+    #resultImage {
+        max-height: 55vh;
+    }
+}
